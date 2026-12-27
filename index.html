@@ -447,8 +447,8 @@ function log(kind,data){if(!tok)return;Q.push({id:crypto.randomUUID(),at:new Dat
 function kick(ms=3000){if(!tok)return;clearTimeout(qt);qt=setTimeout(flush,ms)}
 let pulled=false;
 async function flush(){if(!tok||sending||!navigator.onLine)return;sending=true;let more=false;try{
- if(!pulled){const r=await rpc('be_sync',{p_token:tok,p_state:null,p_events:[]});if(r.error)throw r.error;merge(r.state);ls('blk',S);pulled=true;if(!$('#home').hidden)home()}
- const part=Q.slice(0,150),r=await rpc('be_sync',{p_token:tok,p_state:S,p_events:part});if(r.error)throw r.error;
+ if(!pulled){const r=await rpc('be_sync',{p_token:tok,p_state:null,p_events:[]});if(r.error)throw r.error;const rs=r.state?.rs||0;/* 서버에서 기록을 되돌렸으면 이 기기도 그때 상태로 맞춘다 */if(rs>(ls('blkrs')||0)){ls('blkrs',rs);if(ls('blklast')){Q=Q.filter(e=>Date.parse(e.at)>rs);ls('blkq',Q);ls('blk',r.state);localStorage.removeItem('blkday');location.reload();return}}merge(r.state);ls('blk',S);pulled=true;if(!$('#home').hidden)home()}
+ const part=Q.slice(0,150),r=await rpc('be_sync',{p_token:tok,p_state:{...S,rs:ls('blkrs')||0},p_events:part});if(r.error)throw r.error;
  const sent=new Set(part.map(e=>e.id));Q=Q.filter(e=>!sent.has(e.id));ls('blkq',Q);ls('blklast',Date.now());more=Q.length>0;linkUI()
  }catch(e){if(e==='auth'){tok=null;ls('blktok',null);linkUI()}}finally{sending=false;if(more)kick(300)}}
 addEventListener('online',()=>kick(500));document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
