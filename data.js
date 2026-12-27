@@ -3,13 +3,14 @@ const PH=[
 ["단모음","Short Vowels","a|애|c[a]t 🐱 고양이|m[a]p 🗺️ 지도","e|에|b[e]d 🛏️ 침대|p[e]n 🖊️ 펜","i|이|p[i]g 🐷 돼지|s[i]t 🪑 앉다","o|아|d[o]g 🐶 개|h[o]t 🔥 뜨거운","u|어|c[u]p 🥤 컵|s[u]n ☀️ 해"],
 ["장모음","Magic e","a_e|에이|c[a]k[e] 🍰 케이크|g[a]m[e] 🎮 게임","e_e|이-|P[e]t[e] 👦 피트(이름)|th[e]s[e] 👇 이것들","i_e|아이|b[i]k[e] 🚲 자전거|k[i]t[e] 🪁 연","o_e|오-|h[o]m[e] 🏠 집|r[o]s[e] 🌹 장미","u_e|유-/ /우-|c[u]b[e] 🧊 정육면체|fl[u]t[e] 🎶 플루트"],
 ["모음팀","Vowel Teams","ai|에이|r[ai]n 🌧️ 비|t[ai]l 🐕 꼬리","ay|에이|d[ay] 🌞 낮, 날|pl[ay] ⚽ 놀다","ea|이-|s[ea] 🌊 바다|[ea]t 🍽️ 먹다","ee|이-|tr[ee] 🌳 나무|b[ee] 🐝 벌","ie|아이|p[ie] 🥧 파이|t[ie] 👔 넥타이","oa|오-|b[oa]t ⛵ 배|r[oa]d 🛣️ 길","oe|오-|t[oe] 🦶 발가락|g[oe]s 🚶 가다(he, she)","ue|유-/ /우-|c[ue] 🎬 신호|gl[ue] 🧴 풀","ui|우-|fr[ui]t 🍎 과일|s[ui]t 🤵 정장"],
-["이중모음","Diphthongs","oi|오이|c[oi]n 🪙 동전|[oi]l 🛢️ 기름","oy|오이|b[oy] 👦 소년|t[oy] 🧸 장난감","oo|우-|m[oo]n 🌙 달|f[oo]d 🍱 음식","oo|우|b[oo*]k 📖 책|l[oo*]k 👀 보다","ou|아우|h[ou]se 🏡 집|[ou]t 🚪 밖으로","ow|아우/ /오-|c[ow] 🐄 암소|sn[ow] ❄️ 눈","au|어-|s[au]ce 🥫 소스|P[au]l 🧑 폴(이름)","aw|어-|s[aw] 🪚 톱|dr[aw] ✏️ 그리다","ew|유-/ /우-|f[ew] 🤏 거의 없는|n[ew] ✨ 새로운"],
+["이중모음","Diphthongs","oi|오이|c[oi]n 🪙 동전|[oi]l 🛢️ 기름","oy|오이|b[oy] 👦 소년|t[oy] 🧸 장난감","oo|우-|m[oo]n 🌙 달|f[oo]d 🍱 음식","oo|우|b[oo*]k 📖 책|l[oo*]k 👀 보다","ou|아우|h[ou]se 🏡 집|[ou]t 🚪 밖으로","ow|아우|c[ow] 🐄 암소|n[ow] 🕐 지금","au|어-|s[au]ce 🥫 소스|P[au]l 🧑 폴(이름)","aw|어-|s[aw] 🪚 톱|dr[aw] ✏️ 그리다","ew|유-/ /우-|f[ew] 🤏 거의 없는|n[ew] ✨ 새로운","ow|오-|sn[ow*] ❄️ 눈|sl[ow*] 🐢 느린"],
 ["R통제 ①","R-Controlled","ar|알r|c[ar] 🚗 자동차|st[ar] ⭐ 별","er|얼r|h[er] 👩 그녀의|teach[er] 🧑‍🏫 선생님","ir|얼r|b[ir]d 🐦 새|g[ir]l 👧 소녀","ur|얼r|n[ur]se 🧑‍⚕️ 간호사|t[ur]tle 🐢 거북","or|올r|c[or]n 🌽 옥수수|f[or]k 🍴 포크"],
 ["R통제 ②","R-Controlled","air|에얼r|ch[air] 🪑 의자|h[air] 💇 머리카락","are|에얼r|c[are] 🤲 돌봄|sh[are] 🤝 나누다","ear|이얼r|n[ear] 📍 가까운|y[ear] 📅 해, 년","ear|에얼r|b[ear*] 🐻 곰|p[ear*] 🍐 배(과일)","eer|이얼r|d[eer] 🦌 사슴|ch[eer] 📣 응원하다","ire|아이얼r|f[ire] 🔥 불|t[ire] 🛞 타이어","ore|오얼r|m[ore] ➕ 더 많은|st[ore] 🏪 가게","ure|유얼r|p[ure] 💧 순수한|c[ure] 💊 치료하다"],
 ["Y 모음","Y as a Vowel","y|아이|fl[y] 🪽 날다|cr[y] 😭 울다","y|이|bab[y*] 👶 아기|happ[y*] 😄 행복한","ey|이|k[ey] 🔑 열쇠|monk[ey] 🐒 원숭이"],
 ["-le 끝소리","Consonant -le","ble|블|ta[ble] 🍽️ 식탁|bub[ble] 🫧 거품","cle|클|cir[cle] ⭕ 동그라미|un[cle] 👨 삼촌","dle|들|can[dle] 🕯️ 양초|pud[dle] 💦 웅덩이","fle|f플|waf[fle] 🧇 와플|ri[fle] 🎯 소총","gle|글|jun[gle] 🌴 정글|ea[gle] 🦅 독수리","ple|플|ap[ple] 🍎 사과|pur[ple] 🟣 보라색","tle|틀|lit[tle] 🐥 작은|tur[tle] 🐢 거북","zle|z즐|puz[zle] 🧩 퍼즐|driz[zle] 🌦️ 이슬비"],
 ["특별 패턴","Special","igh|아이|n[igh]t 🌃 밤|l[igh]t 💡 빛","ild|아일드|ch[ild] 🧒 아이|w[ild] 🐯 야생의","ind|아인드|k[ind] 🤗 친절한|f[ind] 🔍 찾다","old|올-드|c[old] 🥶 추운|g[old] 🥇 금","ost|오-스트|m[ost] 💯 대부분의|p[ost] 📮 우편","all|얼(올)|b[all] ⚾ 공|t[all] 🦒 키가 큰","alk|어(오)-크|w[alk] 🚶 걷다|t[alk] 💬 말하다"],
-["불규칙","Irregular","ought|어(오)-트|b[ought] 🛍️ 샀다|th[ought] 💭 생각했다","aught|어(오)-트|t[aught] 🧑‍🏫 가르쳤다|d[aught]er 👧 딸","ea|에|h[ea*]d 🙂 머리|br[ea*]d 🍞 빵","ou|우-|s[ou*]p 🍲 수프|y[ou*] 🫵 너, 당신"]
+["불규칙","Irregular","ought|어(오)-트|b[ought] 🛍️ 샀다|th[ought] 💭 생각했다","aught|어(오)-트|t[aught] 🧑‍🏫 가르쳤다|d[aught]er 👧 딸","ea|에|h[ea*]d 🙂 머리|br[ea*]d 🍞 빵","ou|우-|s[ou*]p 🍲 수프|y[ou*] 🫵 너, 당신"],
+["자음 짝 소리","Consonant Teams","sh|쉬|[sh]ip 🚢 큰 배|fi[sh] 🐟 물고기","ch|취|[ch]ip 🍟 감자튀김|lun[ch] 🍱 점심","th|쓰(혀끝을 이 사이에)|[th]in 📄 얇은|ba[th] 🛁 목욕","th|드(혀끝을 이 사이에)|[th*]is 👇 이것|[th*]at 👉 저것","wh|우|[wh]en ⏰ 언제|[wh]at ❓ 무엇","ck|크|du[ck] 🦆 오리|so[ck] 🧦 양말","ng|응|ki[ng] 🤴 왕|so[ng] 🎵 노래","ph|f프|[ph]one 📱 전화기|[ph]oto 📷 사진"]
 ];
 const OPP=`
 🐘|b[i]g|큰|🐭|sm[all]|작은
@@ -17,7 +18,7 @@ const OPP=`
 🐍|l[o]ng|긴|🐛|sh[or]t|짧은
 🔥|h[o]t|뜨거운|❄️|c[old]|차가운
 🧣|warm|따뜻한|🍃|c[oo]l|시원한
-🚀|f[a]st|빠른|🐢|sl[ow]|느린
+🚀|f[a]st|빠른|🐢|sl[ow*]|느린
 😄|happ[y*]|행복한|😢|s[a]d|슬픈
 👴|[old]|나이 든|👶|young|어린
 🏚️|[old]|오래된|🏠|n[ew]|새로운
@@ -25,7 +26,7 @@ const OPP=`
 🍱|full|배부른|🤤|hungr[y*]|배고픈
 📖|open|열린|📕|cl[o]s[e]d|닫힌
 ⬆️|[u]p|위로|⬇️|d[ow]n|아래로
-🚁|above|위에|🐟|bel[ow]|아래에
+🚁|above|위에|🐟|bel[ow*]|아래에
 👀|aw[a]k[e]|깨어 있는|😪|asl[ee]p|잠든
 🌞|d[ay]|낮|🌃|n[igh]t|밤
 ☕|m[or]ning|아침|🌆|evening|저녁
@@ -38,9 +39,9 @@ const OPP=`
 🥥|h[ar]d|딱딱한|🧸|s[o]ft|부드러운
 📚|th[i]ck|두꺼운|📄|th[i]n|얇은
 🐷|f[a]t|뚱뚱한|🦩|th[i]n|마른
-🛣️|w[i]d[e]|넓은|🚪|narr[ow]|좁은
-🐋|d[ee]p|깊은|🦆|shall[ow]|얕은
-🏔️|h[igh]|높은|🏕️|l[ow]|낮은
+🛣️|w[i]d[e]|넓은|🚪|narr[ow*]|좁은
+🐋|d[ee]p|깊은|🦆|shall[ow*]|얕은
+🏔️|h[igh]|높은|🏕️|l[ow*]|낮은
 🏡|n[ear]|가까운|🗻|f[ar]|먼
 🐓|early|이른|⏰|l[a]t[e]|늦은
 🥇|f[ir]st|첫 번째의|🏁|l[a]st|마지막의
@@ -59,7 +60,7 @@ const OPP=`
 ❓|[a]sk|묻다|💬|answ[er]|대답하다
 ❤️|love|사랑하다|💔|h[a]t[e]|싫어하다
 📝|rememb[er]|기억하다|🤷|forg[e]t|잊다
-⚾|thr[ow]|던지다|🧤|c[a]tch|잡다
+⚾|thr[ow*]|던지다|🧤|c[a]tch|잡다
 📨|s[e]nd|보내다|📬|receive|받다
 🚪|ent[er]|들어가다|🔚|ex[i]t|나가다
 🛬|arr[i]v[e]|도착하다|🛫|l[ea]ve|떠나다
@@ -70,7 +71,7 @@ const OPP=`
 🎩|app[ear]|나타나다|💨|disapp[ear]|사라지다
 🏗️|build|짓다|💥|destr[oy]|파괴하다
 🔍|f[ind]|찾다|🙈|h[i]d[e]|숨기다
-📗|borr[ow]|빌리다|🤝|l[e]nd|빌려주다
+📗|borr[ow*]|빌리다|🤝|l[e]nd|빌려주다
 🍎|t[ea]ch|가르치다|✏️|learn|배우다
 🆗|[ea]sy|쉬운|😵|d[i]fficult|어려운
 ✅|r[igh]t|옳은|❌|wr[o]ng|틀린
@@ -128,7 +129,7 @@ const OPP=`
 🤯|pr[o]blem|문제|💡|solution|해결책
 🌱|beg[i]nning|처음|🔚|[e]nd|끝
 ⚔️|war|전쟁|🕊️|p[ea]ce|평화
-🎊|j[oy]|기쁨|😿|sorr[ow]|슬픔
+🎊|j[oy]|기쁨|😿|sorr[ow*]|슬픔
 🎯|succ[e]ss|성공|💥|failure|실패
 ⚖️|truth|진실|🤥|l[ie]|거짓말
 👼|angel|천사|😈|devil|악마
@@ -149,7 +150,7 @@ const OPP=`
 👏|pr[ai]se|칭찬하다|🗯️|sc[old]|꾸짖다
 🙌|j[oi]n|참여하다|🏳️|qu[i]t|그만두다
 🧺|incl[u]d[e]|포함하다|🚫|excl[u]d[e]|제외하다
-🚩|l[ea]d|이끌다|🐾|foll[ow]|따르다
+🚩|l[ea]d|이끌다|🐾|foll[ow*]|따르다
 🎀|t[ie]|묶다|🧶|unt[ie]|풀다
 👗|dr[e]ss|옷을 입다|🛁|undr[e]ss|옷을 벗다
 🍇|many|많은|🍎|f[ew]|적은
@@ -165,7 +166,7 @@ const OPP=`
 🌲|n[a]tural|자연의|🤖|artificial|인공의
 🏺|ancient|고대의|🏙️|m[o]dern|현대의
 🐦|c[o]mmon|흔한|🦄|r[are]|드문
-⭐|famous|유명한|❔|unkn[ow]n|알려지지 않은
+⭐|famous|유명한|❔|unkn[ow*]n|알려지지 않은
 ❗|imp[or]tant|중요한|🪶|tr[i]vial|사소한
 🧰|useful|유용한|🗑️|useless|쓸모없는
 🦺|c[are]ful|조심스러운|🤦|c[are]less|부주의한
@@ -199,7 +200,7 @@ const OPP=`
 👥|everyone|모두|🚷|no one|아무도
 🔁|often|자주|⏸️|s[e]ldom|좀처럼 ~않는
 ⏱️|s[oo]n|곧|🕰️|lat[er]|나중에
-⏪|yesterd[ay]|어제|⏩|tomorr[ow]|내일
+⏪|yesterd[ay]|어제|⏩|tomorr[ow*]|내일
 🔰|beginn[er]|초보자|🥋|[e]xpert|전문가
 🏅|v[i]ctory|승리|🏳️|def[ea]t|패배
 🦸|hero|영웅|🦹|v[i]llain|악당
@@ -213,10 +214,12 @@ const OPP=`
 ➕|pl[u]s|더하기|➖|m[i]nus|빼기
 🙋|qu[e]stion|질문|↩️|repl[y]|대답
 `;
+// 배우는 차례: 단모음 다음에 자음 짝
+const ORD=[0,10,1,2,3,4,5,6,7,8,9];
 // 헷갈리는 글자: [이름, "글자|글자", "단어 그림 뜻|단어 그림 뜻", ...]
 const BD=[
-["b와 d 첫소리","b|d","[b]ig 🐘 큰|[d]ig ⛏️ 파다","[b]ad 👎 나쁜|[d]ad 👨 아빠","[b]ug 🐞 벌레|[d]ug 🕳️ 팠다","[b]ay 🏖️ 만(바닷가)|[d]ay 🌞 낮, 날","[b]ark 🐕 짖다|[d]ark 🌚 어두운","[b]uck 💵 1달러|[d]uck 🦆 오리"],
+["b와 d 첫소리","b|d","[b]ig 🐘 큰|[d]ig ⛏️ 파다","[b]ad 👎 나쁜|[d]ad 👨 아빠","[b]ug 🐞 벌레|[d]ug 🕳️ 팠다","[b]ay 🏖️ 만(바닷가)|[d]ay 🌞 낮, 날","[b]ark 🐕 짖다|[d]ark 🌚 어두운","[b]ot 🤖 로봇|[d]ot ⚫ 점"],
 ["b와 d 끝소리","b|d","ca[b] 🚕 택시|sa[d] 😢 슬픈","ri[b] 🍖 갈비|ri[d] 🧹 없애다","jo[b] 💼 일, 직업|no[d] 🙂 끄덕이다","tu[b] 🛁 욕조|mu[d] 🟤 진흙","we[b] 🕸️ 거미줄|re[d] 🔴 빨간","cra[b] 🦀 게|gla[d] 😊 기쁜"],
-["p와 t 첫소리","p|t","[p]en 🖊️ 펜|[t]en 🔟 열, 10","[p]in 📌 핀|[t]in 🥫 깡통","[p]an 🍳 프라이팬|[t]an 🟫 황갈색","[p]op 🎈 펑 터지다|[t]op 🔝 꼭대기","[p]ie 🥧 파이|[t]ie 👔 넥타이","[p]ail 🪣 양동이|[t]ail 🐕 꼬리"],
-["p와 t 끝소리","p|t","ca[p] 🧢 모자|ca[t] 🐱 고양이","ma[p] 🗺️ 지도|ma[t] 🧘 매트","cu[p] 🥤 컵|cu[t] ✂️ 자르다","ho[p] 🐇 깡충 뛰다|ho[t] 🔥 뜨거운","li[p] 👄 입술|li[t] 🕯️ 불을 켰다","shee[p] 🐑 양|shee[t] 📄 종이 한 장"]
+["p와 t 첫소리","p|t","[p]en 🖊️ 펜|[t]en 🔟 열, 10","[p]in 📌 핀|[t]in 🥫 깡통","[p]an 🍳 프라이팬|[t]an 🟫 황갈색","[p]op 🎈 펑 터지다|[t]op 🔝 꼭대기","[p]ie 🥧 파이|[t]ie 👔 넥타이","[p]each 🍑 복숭아|[t]each 🧑‍🏫 가르치다"],
+["p와 t 끝소리","p|t","ca[p] 🧢 모자|ca[t] 🐱 고양이","ma[p] 🗺️ 지도|ma[t] 🧘 매트","cu[p] 🥤 컵|cu[t] ✂️ 자르다","ho[p] 🐇 깡충 뛰다|ho[t] 🔥 뜨거운","si[p] 🧃 홀짝 마시다|si[t] 🪑 앉다","shee[p] 🐑 양|shee[t] 📄 종이 한 장"]
 ];

@@ -25,19 +25,23 @@ ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-betw
 .en{font-family:Andika,"Noto Sans KR",sans-serif;font-weight:700;font-size:19px}.bad{color:var(--hot)}.good{color:var(--ok)}.sub{color:var(--sub);font-size:15px}
 .inks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.inks button{padding:6px;display:grid;gap:4px;text-align:left}.inks canvas{width:100%;display:block;border-radius:8px}.inks span{font-size:14px;padding:0 6px 4px}
 .gap li{display:grid;grid-template-columns:150px 1fr 64px}.track{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--bar)}
+.coach{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:12px}.coach div{border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}.coach div:first-child{background:light-dark(#fff3c4,#2a2540);border-color:#c98a00}.coach h3{font:400 22px/1.2 "Do Hyeon","Noto Sans KR",sans-serif;margin:0}.coach b{font-weight:700}
+#praise{margin-top:16px;border-left:0;background:light-dark(#dff5e6,#173c25);border-radius:16px;padding:14px 16px}#praise:empty{display:none}
 .code{font:700 44px/1.2 Andika,monospace;letter-spacing:.14em}
 @media(max-width:680px){.two{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.days{gap:3px}.gap li{grid-template-columns:120px 1fr 56px}}
 </style></head><body>
 <div id="gate" class="band" hidden><form class="card" id="gf"><h1>블록 영어 확인 화면</h1><p id="gt"></p><label id="cl" hidden>설정 코드<input id="gc" autocomplete="one-time-code"></label><label><span id="pl">비밀번호</span><input id="gp" type="password" autocomplete="current-password" required></label><label id="p2l" hidden>비밀번호 한 번 더<input id="gp2" type="password" autocomplete="new-password"></label><p id="gm" class="bad" role="alert"></p><button class="main" id="gb">들어가기</button><button type="button" id="gs">처음이에요, 비밀번호 정하기</button></form></div>
 <div id="view" hidden>
 <section class="band hero"><div class="in"><div class="row"><span id="who"></span><button id="re">새로고침</button></div><h1 id="head" style="margin-top:12px"></h1><p id="sum" style="margin-top:6px"></p><div class="nums" id="nums"></div></div></section>
+<section class="band"><div class="in"><h2>이렇게 봐 주세요</h2><p class="sub" id="cs"></p><div class="coach" id="coach"></div><div id="praise"></div></div></section>
+<section class="band"><div class="in"><h2>어디까지 왔나요</h2><p class="sub">배운 낱말과 마친 이야기, 회화를 센 거예요.</p><ul class="gap" id="prog"></ul></div></section>
 <section class="band"><div class="in"><h2>최근 14일 공부 시간</h2><p class="sub" style="margin-bottom:12px">막대 위 숫자는 분이에요. 날짜를 누르면 그날 기록을 보여 줘요.</p><div class="days" id="days"></div></div></section>
 <section class="band"><div class="in two"><div><h2>헷갈리는 글자</h2><p class="sub">최근 7일과 그 전 7일을 견줘요.</p><ul id="mir"></ul></div><div><h2>자주 틀리는 단어</h2><p class="sub">최근 14일, 두 번 이상 틀린 것</p><ul id="often"></ul></div></div></section>
 <section class="band"><div class="in"><h2 id="dh"></h2><div class="two"><div><b>틀린 문제</b><ul id="wrong"></ul></div><div><b>소리 내어 읽기</b><p class="sub">기기가 알아들은 대로라서 맞게 읽어도 다르게 나올 수 있어요.</p><ul id="said"></ul></div></div><div style="margin-top:20px"><b>쓴 글씨</b><p class="sub" style="margin-bottom:8px">누르면 쓰는 순서대로 다시 보여 줘요.</p><div class="inks" id="inks"></div></div><p id="story" style="margin-top:16px"></p></div></section>
 <section class="band"><div class="in"><h2>구멍 찾기 결과</h2><p class="sub" id="gd"></p><ul class="gap" id="gap"></ul></div></section>
 <section class="band"><div class="in"><h2>아이 태블릿 연결</h2><ul id="dev"></ul><div id="pc" style="margin-block:12px"></div><div class="row" style="justify-content:flex-start"><button class="main" id="pn">연결 번호 만들기</button><button id="lo">로그아웃</button></div></div></section>
 </div>
-<script src="config.js"></script><script src="data.js"></script><script src="stories.js"></script>
+<script src="config.js"></script><script src="data.js"></script><script src="stories.js"></script><script src="talk.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='blkparent';
@@ -54,6 +58,29 @@ async function load(){try{const r=await rpc('be_report',{p_token:tok,p_days:30})
 const mins=ev=>{let t=0;for(let i=1;i<ev.length;i++){const g=new Date(ev[i].at)-new Date(ev[i-1].at);if(g>0&&g<=18e4)t+=g}return Math.round(t/6e4)};
 const mirr=(t,g,a,b)=>{t=(t||'').toLowerCase();g=(g||'').toLowerCase();return t.length==g.length&&[...t].some((c,i)=>(c==a&&g[i]==b)||(c==b&&g[i]==a))};
 const pairs=ev=>ev.filter(e=>(e.kind=='q'&&e.data.ty=='pick')||e.kind=='sp'||(e.kind=='say'&&!e.data.s)).map(e=>({t:e.data.t||e.data.w,g:e.data.ok?e.data.t||e.data.w:e.data.p||e.data.h}));
+/* 약한 곳 찾기: 최근 14일에 처음 푼 답만 센다. 너무 적게 풀었으면 말하지 않는다 */
+const cl=t=>t.replace(/[\[\]*]/g,''),STG={};PH.forEach((q,i)=>q.slice(2).forEach(x=>x.split('|').slice(2).forEach(y=>STG[cl(y.split(' ')[0]).toLowerCase()]=i)));
+const CVC=/^[^aeiou]+[aeiou][^aeiouwyr]+$/i,vow=t=>(t.match(/[aeiou]/i)||[''])[0].toLowerCase(),cons=t=>t.toLowerCase().replace(/[aeiou]/g,'');
+const HELP={bd:['b와 d를 바꿔 읽어요','종이에 b만 크게 다섯 번 쓰면서 ‘브’ 소리를 내게 하세요. b가 바로 나오면 다음 날 d로 넘어가요. 둘을 한꺼번에 섞지 않는 편이 덜 헷갈려요.','앱에서는 ‘헷갈리는 글자 잡기’ 1, 2단계'],
+pt:['p와 t를 바꿔 읽어요','p는 입술, t는 혀끝에서 터지는 소리예요. 입 앞에 손바닥을 대고 pen, ten을 번갈아 말해 보게 하세요.','앱에서는 ‘헷갈리는 글자 잡기’ 3, 4단계'],
+sv:['짧은 모음을 헷갈려요','big, bug, bag처럼 가운데 글자만 다른 낱말을 종이에 나란히 쓰고, 부르는 낱말을 짚게 하세요. 가운데 글자를 손가락으로 가리키며 읽으면 좋아요.','앱에서는 파닉스 1단계'],
+mean:['읽어도 뜻을 놓쳐요','낱말을 소리 내어 읽은 다음, 그림을 그리거나 몸으로 뜻을 나타내 보게 하세요.','앱에서는 ‘헷갈린 단어 다시 풀기’'],
+spell:['안 보고 쓰기를 어려워해요','낱말을 천천히 불러 주고, 소리 하나에 글자 하나씩 적게 하세요. 틀린 글자만 고치면 돼요.','앱에서는 ‘오늘 공부’의 쓰기']};
+const NOW=[,'c_a_ke처럼 끝의 e는 소리 내지 않고, 앞 모음을 제 이름대로 길게 읽는다고 알려 주세요.','rain의 ai처럼 모음 두 개가 한 소리를 낸다고 알려 주고, 두 글자에 밑줄을 긋게 하세요.','cow, coin처럼 두 글자를 한 덩어리로 묶어 밑줄을 긋고 읽게 하세요.','car, bird처럼 모음 뒤의 r까지 한 덩어리로 묶어 읽게 하세요.','chair, near처럼 세 글자를 한 덩어리로 묶어 읽게 하세요.','짧은 낱말 끝의 y는 ‘아이’(fly), 긴 낱말 끝의 y는 ‘이’(baby)로 읽는다고 알려 주세요.','table을 ta와 ble로 나눠 읽게 하세요.','light, cold처럼 덩어리째 소리 나는 부분에 동그라미를 치게 하세요.','규칙대로 읽히지 않는 낱말이에요. 카드로 만들어 하루 두 개씩 통째로 익히게 하세요.','sh, ch, th는 두 글자가 한 소리예요. 두 글자를 묶어 동그라미를 치고 읽게 하세요.'];
+const SPK={'dt':'d를 t처럼 말해요','bp':'b를 p처럼 말해요','ɡk':'g를 k처럼 말해요','æɛ':'a와 e 소리가 비슷해요','ɪi':'짧은 i를 길게 말해요','ɹl':'r을 l처럼 말해요','lɹ':'l을 r처럼 말해요','fp':'f를 p처럼 말해요','θs':'th를 s처럼 말해요','ðd':'th를 d처럼 말해요','vb':'v를 b처럼 말해요','ʌɑ':'짧은 u 소리가 흔들려요','ɑʌ':'짧은 o 소리가 흔들려요'};
+/* 앞 단계의 기초일수록 먼저 봐 준다 */
+const BASE={bd:5,pt:4.5,sv:4.5,spell:1,mean:1};
+function coach(E){const now=Date.now(),e14=E.filter(e=>now-new Date(e.at)<14*864e5),K={};const add=(k,bad,ex)=>{const x=K[k]??={n:0,b:0,ex:new Set()};x.n++;if(bad){x.b++;if(ex)x.ex.add(ex)}};
+ const has2=(t,a,b)=>new RegExp(`[${a}${b}]`,'i').test(t);
+ for(const e of e14){const d=e.data,w=d.w||'';if(e.kind=='q'&&!d.a){const g=d.p||'',ex=`${w}→${g}`;
+   if(d.ty=='pick'){if(has2(w,'b','d'))add('bd',!d.ok&&mirr(w,g,'b','d'),ex);if(has2(w,'p','t'))add('pt',!d.ok&&mirr(w,g,'p','t'),ex);if(CVC.test(w))add('sv',!d.ok&&CVC.test(g)&&vow(g)!=vow(w)&&cons(g)==cons(w),ex)}
+   if(d.ty=='ko')add('mean',!d.ok,w);const i=STG[w.toLowerCase()];if(i>0&&!(!d.ok&&(mirr(w,g,'b','d')||mirr(w,g,'p','t'))))add('p'+i,!d.ok,ex)}
+  if(e.kind=='sp'&&(d.ok?!d.b:!d.b))add('spell',!d.ok,`${w}→${d.h||''}`);
+  if(e.kind=='sp'&&!d.ok&&CVC.test(w)&&d.h?.length==w.length&&vow(d.h)!=vow(w))add('sv',1,`${w}→${d.h}`)}
+ const L=Object.entries(K).filter(([k,x])=>BASE[k]?x.n>=8&&x.b>=2&&x.b/x.n>=.07:x.n>=5&&x.b>=2&&x.b/x.n>=.15).map(([k,x])=>({k,...x,s:x.b/x.n*Math.sqrt(x.b)*(BASE[k]||1-ORD.indexOf(+k.slice(1))*.07)})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>{const i=x.k[0]=='p'&&x.k!='pt'?+x.k.slice(1):0,h=i?[`‘${PH[i][0]}’ 단계가 약해요`,NOW[i],`앱에서는 파닉스 ${ORD.indexOf(i)+1}단계`]:HELP[x.k];return{t:h[0],ev:`${x.n}번 중 ${x.b}번 틀렸어요`,ex:[...x.ex].slice(0,3),do:h[1],app:h[2]}});
+ const sp={};for(const e of e14)if(e.kind=='say'&&e.data.f)sp[e.data.f]=(sp[e.data.f]||0)+1;const top=Object.entries(sp).filter(([f,n])=>n>=3&&SPK[f]).sort((a,b)=>b[1]-a[1])[0];
+ if(top&&L.length<4)L.push({t:SPK[top[0]],ev:`말하기에서 ${top[1]}번 그렇게 들렸어요`,ex:[],do:'목에 손을 대거나 입 모양을 거울로 보면서 천천히 따라 하게 하세요. 기기가 잘못 들었을 수도 있으니 한번 직접 들어 보세요.',app:''});
+ return{L,n:e14.filter(e=>e.kind=='q'&&!e.data.a).length}}
 function draw(){const E=R.events,by={};for(const e of E)(by[dk(e.at)]??=[]).push(e);const td=dk(Date.now()),last=E.at(-1);
  if(!sel)sel=by[td]?td:last?dk(last.at):td;const D=by[sel]||[],live=last&&Date.now()-new Date(last.at)<15e4;
  $('#who').textContent=live?'지금 공부하고 있어요':last?`마지막 공부: ${dn(dk(last.at))} ${hm(last.at)}`:'아직 받은 기록이 없어요';
@@ -62,6 +89,11 @@ function draw(){const E=R.events,by={};for(const e of E)(by[dk(e.at)]??=[]).push
  $('#sum').textContent=!E.length?'맨 아래에서 연결 번호를 만들어 아이 태블릿에 넣어 주세요.':dd?'듣기, 읽기, 쓰기, 말하기를 한 바퀴 다 돌았어요.':D.length?'‘오늘 공부’ 한 바퀴는 아직 끝내지 않았어요.':'';
  $('#nums').innerHTML=[[q.length?`${qo}/${q.length}`:'없음','문제를 한 번에 맞힘'],[sp.length?`${s1}/${sp.length}`:'없음','안 보고 글자를 한 번에 맞춤'],[D.filter(e=>e.kind=='wr'&&e.data.ok).length+'개','손으로 쓴 단어'],[Object.keys(R.state?.days||{}).length+'일','‘오늘 공부’를 마친 날']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const ds=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-13+i);const k=dk(d);return{k,m:by[k]?mins(by[k])||1:0,d:d.getDate()}}),mx=Math.max(10,...ds.map(d=>d.m));
+const C=coach(E);$('#cs').textContent=!C.n?'공부 기록이 쌓이면 여기에서 알려 드려요.':C.n<60?`최근 14일에 처음 푼 ${C.n}문제로 본 거예요. 아직 적어서 참고만 해 주세요.`:`최근 14일에 처음 푼 ${C.n}문제로 본 거예요. 기초일수록 앞에 두었으니, 맨 앞의 것부터 봐 주세요.`;
+ $('#coach').innerHTML=C.L.map(c=>`<div><h3>${c.t}</h3><p><b>${c.ev}</b>${c.ex.length?`<br><span class="en">${c.ex.map(esc).join(', ')}</span>`:''}</p><p>${c.do}</p>${c.app?`<p class="sub">${c.app}</p>`:''}</div>`).join('')||(C.n?'<p>자주 되풀이되는 실수가 아직 안 보여요. 지금처럼 하루 한 번씩 이어 가면 돼요.</p>':'');
+ const fix=[...new Set(D.filter(e=>e.kind=='q'&&e.data.a&&e.data.ok).map(e=>e.data.w))].slice(0,2);$('#praise').innerHTML=fix.length?`<b>이렇게 칭찬해 주세요</b><br>${name==='오늘'?'오늘':esc(name)+'에'} 틀렸던 <span class="en">${fix.map(esc).join(', ')}</span> 문제를 다시 풀어서 맞혔어요. “틀린 걸 끝까지 다시 읽어 봤구나” 하고 노력한 부분을 짚어 주세요.`:'';
+ const sta=R.state||{},cv=(pre,g)=>g.reduce((n,x,i)=>{const items=pre=='w'?10:x.slice(2).length+(pre=='b'?0:0),tot=items*2;const c=sta.done?.[pre+i]?tot:Object.keys(sta.cov||{}).filter(k=>k.startsWith(pre+i+'.')&&+k.split('.')[1]<items).length;return[n[0]+c,n[1]+tot]},[0,0]);
+ $('#prog').innerHTML=[['b·d, p·t 구별',...cv('b',BD),'낱말'],['파닉스',...cv('p',PH),'낱말'],['반대말',...cv('w',[...Array(20)]),'낱말'],['이야기',Object.keys(sta.st||{}).length,ST.length,'편'],['회화',Object.keys(sta.tk||{}).length,TALK.length,'가지']].map(([t,a,b,u])=>`<li><span>${t}</span><span class="track"><i style="width:${a/b*100}%"></i></span><span>${a}/${b}</span></li>`).join('');
  $('#days').innerHTML=ds.map(d=>`<button data-d="${d.k}" class="${d.k==sel?'on':''}" aria-label="${dn(d.k)} ${d.m}분"><span>${d.m||''}</span><i style="height:${d.m/mx*110}px"></i><span>${d.d}</span></button>`).join('');
  const now=Date.now(),wk=(a,b)=>pairs(E.filter(e=>{const x=(now-new Date(e.at))/864e5;return x>=a&&x<b}));
  $('#mir').innerHTML=[['b','d'],['p','t']].map(([a,b])=>{const f=w=>{const n=w.filter(x=>/[a-z]/i.test(x.t)&&new RegExp(`[${a}${b}]`,'i').test(x.t));return[n.filter(x=>mirr(x.t,x.g,a,b)).length,n.length]},[x,n]=f(wk(0,7)),[y,o]=f(wk(7,14));return`<li><span class="en">${a} ↔ ${b}</span><span style="text-align:right">${n?`최근 7일 ${n}번 중 <b class="${x?'bad':'good'}">${x}번</b> 바꿔 읽음`:'최근 7일 기록 없음'}<br><span class="sub">${o?`그 전 7일 ${o}번 중 ${y}번`:'그 전 7일 기록 없음'}</span></span></li>`}).join('');
@@ -71,12 +103,12 @@ function draw(){const E=R.events,by={};for(const e of E)(by[dk(e.at)]??=[]).push
  $('#dh').textContent=`${name}의 기록`;
  const TY={pick:'듣고 고르기',pat:'모음 고르기',ko:'읽고 뜻 고르기',opp:'반대말'},wr=D.filter(e=>(e.kind=='q'||e.kind=='sp')&&!e.data.ok);
  $('#wrong').innerHTML=wr.map(e=>`<li><span><span class="en">${esc(e.data.w)}</span> <span class="sub">${e.kind=='sp'?'글자 맞추기':TY[e.data.ty]||''}</span></span><span class="bad">${esc(e.data.p||e.data.h)}</span></li>`).join('')||`<li class="sub">${q.length||sp.length?'틀린 문제가 없어요.':'푼 문제가 없어요.'}</li>`;
- $('#said').innerHTML=D.filter(e=>e.kind=='say').map(e=>`<li><span class="en">${esc(e.data.w)}</span><span class="${e.data.ok?'good':'bad'}">${e.data.ok?'맞게 들림':'“'+esc(e.data.h)+'”로 들림'}</span></li>`).join('')||'<li class="sub">발음 확인 기록이 없어요.</li>';
+ $('#said').innerHTML=D.filter(e=>e.kind=='say').map(e=>{const d=e.data,v=d.v||(d.ok?'ok':'no');return`<li><span class="en">${esc(d.w)}</span><span class="${v=='ok'||(v=='self'&&d.ok)?'good':v=='near'?'':'bad'}" style="text-align:right">${v=='self'?(d.ok?'녹음 비교: 같았어요':'녹음 비교: 달랐어요'):v=='ok'?'맞게 들림':(v=='near'?'거의 맞음, ':'')+'“'+esc(d.h)+'”로 들림'}</span></li>`}).join('')||'<li class="sub">발음 판정 기록이 없어요.</li>';
  const W=D.filter(e=>e.kind=='wr');$('#inks').innerHTML=W.map((e,i)=>`<button data-i="${i}" aria-label="${esc(e.data.w)} 쓴 과정 다시 보기"><canvas></canvas><span>${esc(e.data.w)}, ${hm(e.at)}${e.data.ok?'':' <b class="bad">쓰는 순서 틀림</b>'}</span></button>`).join('')||'<p class="sub">쓴 글씨가 없어요.</p>';
  document.querySelectorAll('#inks canvas').forEach((c,i)=>{paint(c,W[i].data);c.parentNode.onclick=()=>replay(c,W[i].data)});
- const st=D.filter(e=>e.kind=='story'&&ST[e.data.i]);$('#story').innerHTML=st.length?'<b>읽은 이야기</b> '+st.map(e=>`${esc(ST[e.data.i][2])}${e.data.m?` (내용 문제 ${+e.data.m}번 틀림)`:''}`).join(', '):'';
+ const tk=D.filter(e=>e.kind=='talk'&&TALK[e.data.i]);const st=D.filter(e=>e.kind=='story'&&ST[e.data.i]);$('#story').innerHTML=st.length?'<b>읽은 이야기</b> '+st.map(e=>`${esc(ST[e.data.i][2])}${e.data.m?` (내용 문제 ${+e.data.m}번 틀림)`:''}`).join(', '):'';if(tk.length)$('#story').innerHTML+=`${st.length?'<br>':''}<b>나눈 회화</b> ${[...new Set(tk.map(e=>TALK[e.data.i][0]))].join(', ')}`;
  const g=R.state?.gap;$('#gd').textContent=g?.t?`${dn(dk(g.t))} 기준, 단계마다 맞힌 문제 수예요.`:'아직 구멍 찾기를 하지 않았어요.';
- $('#gap').innerHTML=g?.t?[...BD.map((x,i)=>['b'+i,x[0]]),...PH.map((x,i)=>['p'+i,x[0]])].filter(x=>g.r[x[0]]).map(([k,n])=>{const[a,b]=g.r[k].map(Number);return`<li><span>${n}</span><span class="track"><i style="width:${a/b*100}%;${a<b?'background:var(--hot)':''}"></i></span><span>${b}개 중 ${a}</span></li>`}).join(''):'';
+ $('#gap').innerHTML=g?.t?[...BD.map((x,i)=>['b'+i,x[0]]),...ORD.map(i=>['p'+i,PH[i][0]])].filter(x=>g.r[x[0]]).map(([k,n])=>{const[a,b]=g.r[k].map(Number);return`<li><span>${n}</span><span class="track"><i style="width:${a/b*100}%;${a<b?'background:var(--hot)':''}"></i></span><span>${b}개 중 ${a}</span></li>`}).join(''):'';
  $('#dev').innerHTML=(R.devices||[]).map((d,i)=>`<li><span>태블릿 ${i+1} <span class="sub">마지막 연결 ${dn(dk(d.seen))} ${hm(d.seen)}</span></span><button data-un="${esc(d.id)}">연결 끊기</button></li>`).join('')||'<li class="sub">연결된 태블릿이 없어요.</li>'}
 /* 쓴 글씨: 흐린 본보기 위에 획을 그린다 */
 function paint(c,d,upto=1e9){const w=440,h=Math.round(w/(+d.r||2)),x=c.getContext('2d');if(c.width!=w||c.height!=h){c.width=w;c.height=h}const cs=getComputedStyle(document.body);x.fillStyle=cs.backgroundColor;x.fillRect(0,0,w,h);const f=(+d.f||.6)*h;x.font=`700 ${f}px Andika,sans-serif`;x.textAlign='center';x.fillStyle='rgba(140,130,170,.32)';x.fillText(d.w,w/2,h*.66);x.lineCap=x.lineJoin='round';x.lineWidth=Math.max(5,f*.07);x.strokeStyle=d.ok?cs.color:'#d94a3a';let n=0;for(const s of d.s||[]){x.beginPath();for(let i=0;i<s.length&&n<upto;i++,n++){const a=s[i][0]/500*h,b=s[i][1]/500*h;i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke()}return n}
