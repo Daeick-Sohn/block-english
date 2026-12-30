@@ -76,7 +76,7 @@ function coach(E){const now=Date.now(),e14=E.filter(e=>now-new Date(e.at)<14*864
  for(const e of e14){const d=e.data,w=d.w||'';if(e.kind=='q'&&!d.a){const g=d.p||'',ex=`${w}→${g}`;
    if(d.ty=='pick'){if(has2(w,'b','d'))add('bd',!d.ok&&mirr(w,g,'b','d'),ex);if(has2(w,'p','t'))add('pt',!d.ok&&mirr(w,g,'p','t'),ex);if(CVC.test(w))add('sv',!d.ok&&CVC.test(g)&&vow(g)!=vow(w)&&cons(g)==cons(w),ex)}
    if(d.ty=='ko')add('mean',!d.ok,w);const i=STG[w.toLowerCase()];if(i>0&&!(!d.ok&&(mirr(w,g,'b','d')||mirr(w,g,'p','t'))))add('p'+i,!d.ok,ex)}
-  if(e.kind=='nw')add('nw',!d.ok,d.g&&d.g!=w?`${w}→${d.g}`:w);if(e.kind=='dc')add('spell',!d.ok,w);
+  if(e.kind=='nw')add('nw',!d.ok,d.g&&d.g!=w?`${w}→${d.g}`:w);if(e.kind=='dc')add('spell',!d.ok,d.g&&d.g!=w?`${w}→${d.g}`:w);
   if(e.kind=='sp'&&(d.ok?!d.b:!d.b))add('spell',!d.ok,`${w}→${d.h||''}`);
   if(e.kind=='sp'&&!d.ok&&CVC.test(w)&&d.h?.length==w.length&&vow(d.h)!=vow(w))add('sv',1,`${w}→${d.h}`)}
  const L=Object.entries(K).filter(([k,x])=>BASE[k]?x.n>=8&&x.b>=2&&x.b/x.n>=.07:x.n>=5&&x.b>=2&&x.b/x.n>=.15).map(([k,x])=>({k,...x,s:x.b/x.n*Math.sqrt(x.b)*(BASE[k]||1-ORD.indexOf(+k.slice(1))*.07)})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>{const i=x.k[0]=='p'&&x.k!='pt'?+x.k.slice(1):0,h=i?[`‘${PH[i][0]}’ 단계가 약해요`,NOW[i],`앱에서는 파닉스 ${ORD.indexOf(i)+1}단계`]:HELP[x.k];return{t:h[0],ev:`${x.n}번 중 ${x.b}번 틀렸어요`,ex:[...x.ex].slice(0,3),do:h[1],app:h[2]}});
@@ -105,8 +105,8 @@ const C=coach(E);$('#cs').textContent=!C.n?'공부 기록이 쌓이면 여기에
  const top=Object.entries(bad).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length).slice(0,8);
  $('#often').innerHTML=top.map(([w,g])=>`<li><span class="en">${esc(w)}</span><span>${g.length}번 <span class="sub">(${[...new Set(g)].slice(0,3).map(esc).join(', ')})</span></span></li>`).join('')||'<li class="sub">아직 없어요.</li>';
  $('#dh').textContent=`${name}의 기록`;
- const nwD=D.filter(e=>e.kind=='nw'),TY={pick:'듣고 고르기',pat:'모음 고르기',ko:'읽고 뜻 고르기',opp:'반대말'},wr=D.filter(e=>(e.kind=='q'||e.kind=='sp')&&!e.data.ok);
- $('#wrong').innerHTML=wr.map(e=>`<li><span><span class="en">${esc(e.data.w)}</span> <span class="sub">${e.kind=='sp'?'글자 맞추기':TY[e.data.ty]||''}</span></span><span class="bad">${esc(e.data.p||e.data.h)}</span></li>`).join('')||`<li class="sub">${q.length||sp.length?'틀린 문제가 없어요.':'푼 문제가 없어요.'}</li>`;
+ const nwD=D.filter(e=>e.kind=='nw'),TY={pick:'듣고 고르기',pat:'모음 고르기',ko:'읽고 뜻 고르기',opp:'반대말'},wr=D.filter(e=>(e.kind=='q'||e.kind=='sp'||(e.kind=='dc'&&e.data.g))&&!e.data.ok);
+ $('#wrong').innerHTML=wr.map(e=>`<li><span><span class="en">${esc(e.data.w)}</span> <span class="sub">${e.kind=='dc'?'받아쓰기':e.kind=='sp'?'글자 맞추기':TY[e.data.ty]||''}</span></span><span class="bad">${esc(e.data.p||e.data.h||e.data.g)}</span></li>`).join('')||`<li class="sub">${q.length||sp.length?'틀린 문제가 없어요.':'푼 문제가 없어요.'}</li>`;
  $('#said').innerHTML=D.filter(e=>e.kind=='say').map(e=>{const d=e.data,v=d.v||(d.ok?'ok':'no');return`<li><span class="en">${esc(d.w)}</span><span class="${v=='ok'||(v=='self'&&d.ok)?'good':v=='near'?'':'bad'}" style="text-align:right">${v=='self'?(d.ok?'녹음 비교: 같았어요':'녹음 비교: 달랐어요'):v=='ok'?'맞게 들림':(v=='near'?'거의 맞음, ':'')+'“'+esc(d.h)+'”로 들림'}</span></li>`}).join('')||'<li class="sub">발음 판정 기록이 없어요.</li>';
  const W=D.filter(e=>e.kind=='wr');$('#inks').innerHTML=W.map((e,i)=>`<button data-i="${i}" aria-label="${esc(e.data.w)} 쓴 과정 다시 보기"><canvas></canvas><span>${esc(e.data.w)}, ${hm(e.at)}${e.data.d?' 받아쓰기':''}${e.data.ok?'':` <b class="bad">${e.data.d&&e.data.ok===0?'다시 쓴 것':'쓰는 순서 틀림'}</b>`}</span></button>`).join('')||'<p class="sub">쓴 글씨가 없어요.</p>';
  document.querySelectorAll('#inks canvas').forEach((c,i)=>{paint(c,W[i].data);c.parentNode.onclick=()=>replay(c,W[i].data)});
